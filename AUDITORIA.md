@@ -31,11 +31,14 @@
 - Caso JavaScript esteja desativado, o preloader é removido e o conteúdo não fica invisível.
 
 ### Desempenho
-- Logo principal entregue em WebP com transparência.
+- Logo principal entregue em WebP com transparência e servida localmente a partir de `public/images`.
 - Favicon separado e reduzido.
+- Fotografias do portfólio foram trazidas para o projeto e convertidas para WebP.
+- Foram criadas versões menores das fotografias para mobile, reduzindo transferência de dados.
+- A CSP de imagens agora permite apenas arquivos locais (`self`) e `data:`.
 - Parallax deixa de executar em telas pequenas.
 - Seções longas elegíveis usam `content-visibility: auto` para adiar renderização fora da tela.
-- Vercel recebeu política de cache específica para `/assets`.
+- Vercel mantém cache para `/assets` e cache de 1 ano para `/public/images`.
 - Projeto permanece sem framework de runtime e sem biblioteca de animação obrigatória.
 
 ### Segurança
@@ -55,8 +58,7 @@
 2. **Instagram:** confirme se `@agenciadigitalse7e` é o perfil oficial.
 3. **Domínio definitivo:** quando existir, configure a URL canônica e uma URL absoluta para `og:image`.
 4. **Portfólio real:** os cards atuais são conceitos. Quando houver clientes reais e autorização, substitua-os por casos reais com resultados comprováveis.
-5. **Imagens externas:** Aurora e Lumina ainda usam fotografias do Unsplash por URL. Hospedar cópias autorizadas/localmente elimina essa dependência externa.
-6. **Formulário próprio:** hoje a conversão principal ocorre pelo WhatsApp. Se a agência quiser capturar leads dentro do site, será necessário backend ou serviço de formulários, além de política de privacidade adequada.
+5. **Formulário próprio:** hoje a conversão principal ocorre pelo WhatsApp. Se a agência quiser capturar leads dentro do site, será necessário backend ou serviço de formulários, além de política de privacidade adequada.
 
 ## Validações executadas
 
@@ -64,6 +66,8 @@
 - IDs HTML verificados sem duplicatas.
 - Links internos verificados sem destinos ausentes.
 - Arquivos de logo transparente verificados com canal alpha.
+- Referências de imagem externas removidas do HTML/CSS.
+- Arquivos citados pelo HTML/CSS verificados dentro do projeto.
 - `vercel.json` validado como JSON.
 - Estrutura do HTML processada por parser para detectar problemas básicos de marcação.
 

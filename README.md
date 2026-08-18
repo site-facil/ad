@@ -6,9 +6,13 @@ Site institucional estático da Agência Digital Se7e, construído com HTML, CSS
 
 A versão usada no site está sem o fundo quadrado e preserva a transparência ao redor do símbolo:
 
-- `assets/logo-se7e-transparente.webp` — uso principal no site.
-- `assets/logo-se7e-transparente.png` — versão PNG de alta qualidade.
-- `assets/favicon-se7e.png` — versão leve para a aba do navegador.
+Todas as imagens do site ficam em `public/images`:
+
+- `public/images/logo-se7e.webp` — uso principal no site.
+- `public/images/logo-se7e.png` — fallback/compartilhamento social.
+- `public/images/favicon-se7e.png` — ícone da aba do navegador.
+- `public/images/portfolio-01.webp` e `portfolio-03.webp` — fundos locais do portfólio.
+- versões `*-mobile.webp` — arquivos menores para telas estreitas.
 
 A abertura usa a logo em tamanho ampliado e responsivo. Cabeçalho e rodapé usam a mesma versão transparente.
 
@@ -37,7 +41,7 @@ Os principais tokens de cor ficam no início de `styles.css`:
 
 Os três projetos exibidos são conceitos visuais fictícios criados para demonstrar direção de arte e capacidade técnica. Eles não são apresentados como clientes reais.
 
-Duas composições usam fotografias externas do Unsplash. O layout possui cor e gradiente de fallback caso essas imagens não carreguem.
+As composições visuais usam somente arquivos locais em `public/images`, sem dependência de URLs externas para imagens. Há versões WebP específicas para desktop e mobile.
 
 ## Publicação na Vercel
 
@@ -48,7 +52,7 @@ Duas composições usam fotografias externas do Unsplash. O layout possui cor e 
 5. Use `.` como diretório de saída.
 6. Publique.
 
-O `vercel.json` contém headers de segurança e cache para os arquivos estáticos.
+O `vercel.json` contém headers de segurança e cache longo para `public/images`, adequado a arquivos estáticos versionados no projeto.
 
 ## Publicação na Hostinger
 
